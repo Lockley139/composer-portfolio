@@ -74,11 +74,11 @@
   </main>
 
   <!-- Project modal -->
-  <div id="project-modal" class="fixed inset-0 z-[100] hidden" aria-hidden="true" role="dialog" aria-modal="true">
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-backdrop" class="modal-backdrop absolute inset-0 cursor-pointer"></div>
     <div class="absolute inset-0 flex items-center justify-center p-4 md:p-8 overflow-y-auto pointer-events-none">
       <div id="modal-content" class="modal-content relative w-full max-w-3xl bg-zinc-900/95 border border-white/10 rounded-xl shadow-2xl p-6 md:p-10 max-h-[90vh] overflow-y-auto pointer-events-auto cursor-default">
-        <button id="modal-close" type="button" class="absolute top-4 right-4 p-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Close">
+        <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 p-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Close">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <div id="modal-body"></div>
@@ -98,8 +98,8 @@
     </div>
   </footer>
 
-  <script src="js/portfolio-data.js?v=3"></script>
-  <script src="js/portfolio.js"></script>
+  <script src="js/portfolio-data.js?v=4"></script>
+  <script src="js/portfolio.js?v=2"></script>
   <script src="js/main.js"></script>
   <script>
     (function () {
@@ -122,11 +122,11 @@
         var year = p.year || '';
         return '<article class="project-card fade-in-up visible rounded-xl overflow-hidden bg-white/5 border border-white/10 cursor-pointer group">' +
           '<div class="aspect-[4/3] bg-white/5 overflow-hidden relative">' +
-          '<img src="' + thumb + '" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display=\'none\'; if(this.nextElementSibling) this.nextElementSibling.style.display=\'flex\'">' +
-          '<div class="absolute inset-0 flex items-center justify-center bg-zinc-900/80 text-white/60 text-4xl" style="display:none">♪</div>' +
+          (thumb ? '<img src="' + thumb + '" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\'">' : '') +
+          '<div class="absolute inset-0 flex items-center justify-center bg-zinc-900/80 text-white/60 text-4xl" aria-hidden="true"' + (thumb ? ' style="display:none"' : '') + '>♪</div>' +
           '</div>' +
           '<div class="p-6"><span class="text-white/50 text-sm">' + year + '</span>' +
-          '<h3 class="font-display text-xl font-medium text-white mt-1">' + title + '</h3>' +
+          '<h3 class="font-display text-xl font-medium text-white mt-1"><button type="button" class="text-left" aria-haspopup="dialog">' + title + '</button></h3>' +
           '<p class="text-white/60 text-sm mt-2 line-clamp-2">' + desc + '</p></div></article>';
       }
       categories.forEach(function (cat) {

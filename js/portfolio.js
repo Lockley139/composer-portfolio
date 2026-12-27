@@ -9,11 +9,13 @@
   var modalBackdrop = document.getElementById('modal-backdrop');
   var modalClose = document.getElementById('modal-close');
   var modalBody = document.getElementById('modal-body');
+  var previousFocus;
 
   if (!modal || !modalBody) return;
 
   function openModal(project) {
     if (!project) return;
+    previousFocus = document.activeElement;
     modalBody.innerHTML = renderProjectContent(project);
     modal.setAttribute('aria-hidden', 'false');
     modal.classList.remove('hidden');
@@ -31,13 +33,14 @@
     modal.classList.add('hidden');
     document.body.style.overflow = '';
     modalBody.innerHTML = '';
+    if (previousFocus) previousFocus.focus();
   }
 
   function escapeHtml(str) {
     if (str == null) return '';
     var div = document.createElement('div');
     div.textContent = str;
-    return div.innerHTML;
+    return div.innerHTML.replace(/"/g, '&quot;');
   }
 
   function extractYouTubeId(value) {
@@ -50,9 +53,9 @@
   function normalizeSoundCloudUrl(url) {
     if (!url) return '';
     url = String(url).trim();
-    if (url.indexOf('w.soundcloud.com') !== -1) return url;
-    var match = url.match(/soundcloud\.com\/([^/?#]+\/[^/?#]+)/);
-    if (match) return 'https://w.soundcloud.com/player/?url=https://soundcloud.com/' + match[1] + '&color=ffffff&auto_play=false&hide_related=true&show_comments=false';
+    if (/^https?:\/\/(?:www\.)?soundcloud\.com\//i.test(url)) {
+      return 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=ffffff&auto_play=false&hide_related=true&show_comments=false';
+    }
     return url;
   }
 
@@ -71,7 +74,10 @@
       return '<div class="embed-video relative w-full overflow-hidden rounded-lg bg-black"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     }
     if (m.type === 'soundcloud' && m.url) {
-      return '<div class="embed-video relative w-full overflow-hidden rounded-lg"><iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="' + escapeHtml(normalizeSoundCloudUrl(m.url)) + '"></iframe></div>';
+      var playerTitle = escapeHtml(m.title || 'SoundCloud player');
+      var player = '<div class="embed-video relative w-full overflow-hidden rounded-lg"><iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" title="' + playerTitle + '" src="' + escapeHtml(normalizeSoundCloudUrl(m.url)) + '"></iframe></div>';
+      var link = m.linkLabel ? '<a class="inline-block mt-3 text-white/80 hover:text-white underline text-sm" href="' + escapeHtml(m.url) + '" target="_blank" rel="noopener">' + escapeHtml(m.linkLabel) + '</a>' : '';
+      return '<div>' + player + link + '</div>';
     }
     if (m.type === 'spotify' && m.url) {
       var spotifySrc = normalizeSpotifyEmbedUrl(m.url);
@@ -82,7 +88,9 @@
       return '<div class="embed-video relative w-full overflow-hidden rounded-lg bg-black"><video class="w-full h-full object-contain" controls' + poster + '><source src="' + escapeHtml(m.src) + '" type="video/mp4">Your browser does not support video.</video></div>';
     }
     if (m.type === 'audio' && m.src) {
-      return '<div class="audio-player-wrap"><audio class="w-full" controls preload="metadata"><source src="' + escapeHtml(m.src) + '" type="audio/mpeg">Your browser does not support audio.</audio></div>';
+      var label = escapeHtml(m.title || 'Audio player');
+      var caption = m.title ? '<p class="text-white/80 text-sm mb-3">' + label + '</p>' : '';
+      return '<div class="audio-player-wrap">' + caption + '<audio class="w-full" controls preload="metadata" aria-label="' + label + '" src="' + escapeHtml(m.src) + '">Your browser does not support audio.</audio></div>';
     }
     if (m.type === 'image' && m.src) {
       var alt = (m.alt != null) ? escapeHtml(m.alt) : '';
@@ -113,7 +121,7 @@
     var mediaBlock = parts.length ? '<div class="space-y-6">' + parts.join('') + '</div>' : '';
     return '<div class="space-y-6">' +
       (mediaBlock ? '<div class="flex-shrink-0">' + mediaBlock + '</div>' : '') +
-      '<div><h2 class="font-display text-3xl md:text-4xl font-medium text-white mb-4">' + title + '</h2>' +
+      '<div><h2 id="modal-title" class="font-display text-3xl md:text-4xl font-medium text-white mb-4">' + title + '</h2>' +
       (description ? '<p class="text-gray-400 leading-relaxed">' + description + '</p>' : '') +
       '</div></div>';
   }

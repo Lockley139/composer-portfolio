@@ -3,6 +3,25 @@
  * Edit this file to add projects and update copy. No HTML changes needed.
  */
 
+const whenTheRoadDarkens = {
+  id: 'when-the-road-darkens',
+  title: 'When The Road Darkens',
+  description: 'Original game soundtrack with music for the menu, lobby, and four acts.',
+  media: [
+    {
+      type: 'soundcloud',
+      title: 'When The Road Darkens soundtrack',
+      url: 'https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video',
+      linkLabel: 'Open the full soundtrack on SoundCloud',
+    },
+    {
+      type: 'audio',
+      title: 'Cycle of Ash (30-second preview)',
+      src: 'assets/audio/when-the-road-darkens/cycle-of-ash-preview.wav',
+    },
+  ],
+};
+
 window.PORTFOLIO_DATA = {
   site: {
     composerName: 'Jake Lockley',
@@ -15,7 +34,7 @@ window.PORTFOLIO_DATA = {
       { url: 'https://soundcloud.com/jake_lockley/in-bloom', title: 'In Bloom' },
       { url: 'https://soundcloud.com/jake_lockley/4-floating-4', title: 'Floating' },
     ],
-    contactEmail: 'lockey13@gmail.com',
+    contactEmail: 'lockey139@gmail.com',
     testimonials: [
       { quote: "I was completely blown away from our first meeting. He cares deeply, not just about his own work, but yours too. He was a key component in helping me to tell the story. Jake is passionate, responsive, professional, and a pleasure to work with. I'm excited to follow what will be undoubtedly successful career in the future", author: 'Short Film', project: 'REM'},
       { quote: "His talent and passion blew me away. Jake's music perfectly captured the essence of the film. His compositions added depth and brought the story to life. Working with Jake was a pleasure. He was professional, responsive, and always delivered on time. He welcomed feedback and made adjustments to ensure the music perfectly matched the vision. Don't miss the opportunity to work with him!", author: 'Chrunchit Trailer' },
@@ -26,11 +45,13 @@ window.PORTFOLIO_DATA = {
   },
 
   featuredProjects: [
+    whenTheRoadDarkens,
     { id: 'fp1', title: 'REM', description: 'Original score for short story feature. Orchestral and electronic palette.', thumbnail: 'assets/images/placeholder-1.jpg', year: '2024', media: { type: 'youtube', id: 'FIupIfhslEM' } },
     { id: 'fp3', title: 'Documentary Trailer Sequence', description: 'Cinematic documentary music.', thumbnail: 'assets/images/placeholder-3.jpg', year: '2024', media: { type: 'youtube', id: '7t0BQfwRgjs' } },
   ],
 
   gameProjects: [
+    whenTheRoadDarkens,
     { id: 'g1', title: 'Game Trailer Sequence', description: "Game Trailer Sequence for 'Sink Again'.", thumbnail: 'assets/images/placeholder-1.jpg', year: '2024', media: { type: 'youtube', id: 'XO-luNjuzoI' } },
     { id: 'g2', title: 'Test', description: 'Test', thumbnail: 'assets/images/placeholder-2.jpg', year: '2023', media: { type: 'youtube', id: 'XxMphQaNnP8' } },
   ],
