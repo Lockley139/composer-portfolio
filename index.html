@@ -1,242 +1,184 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Composer for Games and Film — original scores and sound design." />
-  <title>Composer for Games and Film</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Cormorant Garamond', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jake Lockley composes original music for games and film. Explore selected projects and listen to When The Road Darkens.">
+  <meta name="theme-color" content="#101010">
+  <title>Jake Lockley — Composer for Games &amp; Film</title>
+  <link rel="preload" href="assets/images/hero-poster.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/homepage.css?v=2">
+  <script src="js/homepage.js?v=2" defer></script>
 </head>
-<body class="bg-black text-white antialiased">
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6">
-    <nav class="max-w-7xl mx-auto flex items-center justify-between">
-      <a href="index.html" class="font-display text-2xl font-medium tracking-tight text-white hover:text-gray-300 transition-colors">Composer</a>
-      <button id="nav-toggle" type="button" class="md:hidden p-2 text-white" aria-label="Toggle menu" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <ul id="nav-menu" class="hidden md:flex flex-col md:flex-row gap-6 md:gap-8 list-none m-0 p-0 md:items-center absolute md:relative top-full left-0 right-0 md:top-auto md:left-auto md:right-auto py-4 md:py-0 px-6 md:px-0 bg-black/95 md:bg-transparent border-t md:border-0 border-white/10">
-        <li><a href="index.html" class="text-white/90 hover:text-white link-underline">Home</a></li>
-        <li><a href="portfolio.html" class="text-white/80 hover:text-white link-underline">Portfolio</a></li>
-        <li><a href="about.html" class="text-white/80 hover:text-white link-underline">About</a></li>
-        <li><a href="contact.html" class="text-white/80 hover:text-white link-underline">Contact</a></li>
-      </ul>
-    </nav>
+<body class="homepage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-wrap masthead">
+      <a class="wordmark" href="index.html" aria-current="page">Jake Lockley</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#listen">Listen</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- 1. Hero -->
-    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0 z-0 bg-gradient-to-b from-zinc-900 via-black to-black">
-        <video id="hero-video" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg">
-          <source src="assets/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
-        <div class="hero-overlay absolute inset-0 z-10"></div>
+  <main id="main">
+    <section class="release" aria-labelledby="release-title">
+      <div class="release-film">
+        <video id="hero-film" data-src="assets/videos/hero-bg.mp4" poster="assets/images/hero-poster.jpg" preload="none" muted loop playsinline aria-hidden="true"></video>
       </div>
-      <div class="relative z-20 text-center px-6 py-24 max-w-5xl mx-auto">
-        <p class="text-sm uppercase tracking-widest text-white/80 mb-4">Latest project</p>
-        <h1 id="hero-project-title" class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight text-white mb-4">When The Road Darkens</h1>
-        <p class="text-lg sm:text-xl text-white/80 font-light mb-10"><span id="hero-name">Jake Lockley</span> · Composer for Games and Film</p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <button id="hero-project-button" type="button" aria-haspopup="dialog" class="px-8 py-4 border border-white bg-white text-black hover:bg-zinc-200 transition-colors duration-300 font-medium">Listen to the soundtrack</button>
-          <a href="#showreel" class="inline-block px-8 py-4 border border-white/50 text-white hover:bg-white hover:text-black transition-all duration-300 font-medium">Watch Showreel</a>
+      <div class="site-wrap release-content">
+        <p class="release-label">Original game soundtrack</p>
+        <h1 id="release-title">When The Road Darkens</h1>
+        <div class="release-actions">
+          <a class="action action-primary" href="https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video" data-media="soundcloud" data-title="When The Road Darkens">Listen to the score</a>
+          <a class="action action-quiet" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-        <a href="#showreel" class="text-white/60 hover:text-white transition-colors" aria-label="Scroll to showreel">
-          <svg class="w-8 h-8 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-        </a>
-      </div>
+      <button class="motion-control" id="hero-motion" type="button" aria-label="Pause background video" hidden>
+        <span data-motion-icon aria-hidden="true"></span>
+      </button>
     </section>
 
-    <!-- 2. Showreel -->
-    <section id="showreel" class="py-24 md:py-32 px-6">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-4 fade-in-up">Showreel</h2>
-        <p class="text-white/70 mb-12 max-w-2xl fade-in-up stagger-1">A selection of recent work for games and film.</p>
-        <div class="aspect-video rounded-lg overflow-hidden bg-black mb-16 fade-in-up stagger-2" id="showreel-embed">
-          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/ega8_bnV1y8?rel=0" title="Showreel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-        <h3 class="font-display text-2xl md:text-3xl font-light text-white mb-6 fade-in-up">Top Tracks</h3>
-        <div id="soundcloud-tracks" class="space-y-6 fade-in-up stagger-3">
-          <!-- Injected by JS from portfolio-data.js -->
-        </div>
-      </div>
+    <section class="site-wrap work-section section-space" id="work" aria-labelledby="work-title">
+      <header class="section-intro">
+        <h2 id="work-title">Selected work</h2>
+        <p>Original music for games, films, and trailers.</p>
+        <a class="text-link" href="portfolio.html">View all work <span aria-hidden="true">→</span></a>
+      </header>
+      <ul class="work-list featured-media">
+        <li class="work-row">
+          <a class="work-image" href="https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video" data-media="soundcloud" data-title="When The Road Darkens" aria-label="Play When The Road Darkens"><img src="assets/images/hero-poster.jpg" alt="" loading="lazy"></a>
+          <div><h3>When The Road Darkens</h3><p class="work-credit">Game score</p></div>
+          <a class="work-link" href="https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video" data-media="soundcloud" data-title="When The Road Darkens" aria-label="Listen to When The Road Darkens">Listen <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="work-row">
+          <a class="work-image" href="https://www.youtube.com/watch?v=FIupIfhslEM" data-media="youtube" data-title="REM" aria-label="Play REM"><img src="assets/images/work/FIupIfhslEM.jpg" alt="" loading="lazy"></a>
+          <div><h3>REM</h3><p class="work-credit">Short film score · Formerly Daydreamer</p></div>
+          <a class="work-link" href="https://www.youtube.com/watch?v=FIupIfhslEM" data-media="youtube" data-title="REM" aria-label="Watch REM">Watch <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="work-row">
+          <a class="work-image" href="https://www.youtube.com/watch?v=XO-luNjuzoI" data-media="youtube" data-title="Sink Again" aria-label="Play the Sink Again trailer"><img src="assets/images/work/XO-luNjuzoI.jpg" alt="" loading="lazy"></a>
+          <div><h3>Sink Again</h3><p class="work-credit">Game trailer music</p></div>
+          <a class="work-link" href="https://www.youtube.com/watch?v=XO-luNjuzoI" data-media="youtube" data-title="Sink Again" aria-label="Watch the Sink Again trailer">Watch <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="work-row">
+          <a class="work-image" href="https://www.youtube.com/watch?v=7t0BQfwRgjs" data-media="youtube" data-title="Volcano" aria-label="Play Volcano"><img src="assets/images/work/7t0BQfwRgjs.jpg" alt="" loading="lazy"></a>
+          <div><h3>Documentary Trailer Sequence</h3><p class="work-credit">Volcano · Scoring showcase</p></div>
+          <a class="work-link" href="https://www.youtube.com/watch?v=7t0BQfwRgjs" data-media="youtube" data-title="Volcano" aria-label="Watch Volcano">Watch <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
     </section>
 
-    <!-- 3. Featured Projects -->
-    <section class="py-24 md:py-32 px-6 bg-white/[0.02]">
-      <div class="max-w-7xl mx-auto">
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-4 fade-in-up">Featured Projects</h2>
-        <p class="text-white/70 mb-16 max-w-2xl fade-in-up stagger-1">Highlights from recent game and film work.</p>
-        <div id="featured-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Testimonials -->
-    <section class="py-24 md:py-32 px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-16 fade-in-up">Testimonials</h2>
-        <div id="testimonials-list" class="space-y-16">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. About preview -->
-    <section class="py-24 md:py-32 px-6 bg-white/[0.02]">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-6 fade-in-up">About</h2>
-        <p id="about-preview-text" class="text-white/70 text-lg leading-relaxed mb-10 fade-in-up stagger-1">Composer for video games and film. I create immersive, narrative-driven music that supports story and emotion.</p>
-        <a href="about.html" class="inline-block px-8 py-4 border border-white/50 text-white hover:bg-white hover:text-black transition-all duration-300 font-medium fade-in-up stagger-2">Learn more</a>
-      </div>
-    </section>
-
-    <!-- 6. Social (TikTok / Instagram) -->
-    <section class="py-24 md:py-32 px-6 border-t border-white/10">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-4 fade-in-up">Follow</h2>
-        <p class="text-white/70 mb-12 max-w-2xl fade-in-up stagger-1">Updates on TikTok and Instagram.</p>
-        <div id="social-embeds" class="grid grid-cols-1 md:grid-cols-2 gap-8 fade-in-up stagger-2">
-          <!-- TikTok: Get embed from TikTok app or web → video → Share → Embed. Replace the div below with the iframe code they give you. -->
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@jake_lockley" data-unique-id="jake_lockley" data-embed-type="creator" style="max-width: 780px; min-width: 288px;" > <section> <a target="_blank" href="https://www.tiktok.com/@jake_lockley?refer=creator_embed">@jake_lockley</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
-          <!-- Instagram: Post → ⋯ (three dots) → Embed. Replace the div below with the iframe code they give you. -->
-          <div class="rounded-lg overflow-hidden bg-white/5 flex items-center justify-center min-h-[400px]">
-            <!-- PASTE INSTAGRAM EMBED IFRAME HERE (replace this comment and the placeholder text) -->
-            <p class="text-white/50 text-sm px-4 text-center">Instagram: Post → ⋯ → Embed → paste the iframe here.</p>
+    <section class="listen-section section-space" id="listen" aria-labelledby="listen-heading">
+      <div class="site-wrap">
+        <header class="section-bar">
+          <h2 id="listen-heading">Listen</h2>
+          <a class="text-link" href="https://soundcloud.com/jake_lockley">SoundCloud catalog <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="listen-layout">
+          <ul class="cue-list" aria-label="SoundCloud recordings">
+            <li><a data-cue data-title="When The Road Darkens" href="https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video"><img src="assets/images/hero-poster.jpg" alt="" loading="lazy"><span>When The Road Darkens <small>Soundtrack</small></span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="Clear Time" href="https://soundcloud.com/jake_lockley/clear-time"><img src="assets/images/work/clear-time.jpg" alt="" loading="lazy"><span>Clear Time</span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="The Temple" href="https://soundcloud.com/jake_lockley/the-temple"><img src="assets/images/work/the-temple.jpg" alt="" loading="lazy"><span>The Temple</span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="The Gods" href="https://soundcloud.com/jake_lockley/2-the-gods-2"><img src="assets/images/work/the-gods-and-floating.jpg" alt="" loading="lazy"><span>The Gods</span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="Into Eden" href="https://soundcloud.com/jake_lockley/into-eden"><img src="assets/images/work/into-eden.jpg" alt="" loading="lazy"><span>Into Eden</span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="In Bloom" href="https://soundcloud.com/jake_lockley/in-bloom"><img src="assets/images/work/in-bloom.jpg" alt="" loading="lazy"><span>In Bloom</span><span aria-hidden="true">→</span></a></li>
+            <li><a data-cue data-title="Floating" href="https://soundcloud.com/jake_lockley/4-floating-4"><img src="assets/images/work/the-gods-and-floating.jpg" alt="" loading="lazy"><span>Floating</span><span aria-hidden="true">→</span></a></li>
+          </ul>
+          <div class="listen-player" id="listen-player">
+            <div class="listen-head">
+              <img id="listen-art" src="assets/images/work/clear-time.jpg" alt="" loading="lazy">
+              <div>
+                <h3 id="listen-title" aria-live="polite">Clear Time</h3>
+                <div class="listen-actions" id="listen-message">
+                  <a class="text-link" href="https://soundcloud.com/jake_lockley/clear-time" data-media="soundcloud" data-title="Clear Time">Listen <span aria-hidden="true">↗</span></a>
+                  <a class="text-link" id="showreel" href="https://www.youtube.com/watch?v=ega8_bnV1y8" data-media="youtube" data-title="Clear Time">Watch video <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+            <div id="listen-frame" class="embed-frame"></div>
+            <a class="text-link" id="listen-source" href="https://soundcloud.com/jake_lockley" hidden>Open on SoundCloud ↗</a>
+            <a class="text-link local-preview" href="assets/audio/when-the-road-darkens/cycle-of-ash-preview.wav">Cycle of Ash <span>· 30-second preview</span></a>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="site-wrap about-section section-space" id="about" aria-labelledby="about-title">
+      <div class="section-intro">
+        <h2 id="about-title">About</h2>
+        <p>I'm Jake Lockley, a composer and multi-instrumentalist working in games and film. My scores draw on orchestral instruments and electronic textures.</p>
+      </div>
+      <blockquote>
+        <p>“He was a key component in helping me to tell the story.”</p>
+        <cite>Client testimonial · REM</cite>
+      </blockquote>
+    </section>
+
+    <section class="contact-section section-space" id="contact" aria-labelledby="contact-title">
+      <div class="site-wrap contact-inner">
+        <div class="section-intro inquiry-copy">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Tell me what you’re making, where you need music, and when you need it.</p>
+          <p>You can also email me at <a href="mailto:lockey139@gmail.com">lockey139@gmail.com</a>.</p>
+        </div>
+        <form class="inquiry-form" action="https://formsubmit.co/lockey139@gmail.com" method="post" aria-label="Project inquiry">
+          <input type="hidden" name="_subject" value="New scoring inquiry">
+          <input type="hidden" name="_next" value="https://lockley139.github.io/composer-portfolio/thanks.html">
+          <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden>
+          <div class="inquiry-field">
+            <label for="inquiry-name">Name</label>
+            <input id="inquiry-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-email">Email</label>
+            <input id="inquiry-email" type="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="inquiry-field inquiry-field-wide">
+            <label for="inquiry-project">Project name (optional)</label>
+            <input id="inquiry-project" name="project">
+          </div>
+          <div class="inquiry-field inquiry-field-wide">
+            <label for="inquiry-message">Message</label>
+            <textarea id="inquiry-message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="action action-primary" type="submit">Send inquiry</button>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- Project modal -->
-  <div id="project-modal" class="fixed inset-0 z-[100] hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-backdrop" class="modal-backdrop absolute inset-0 cursor-pointer"></div>
-    <div class="absolute inset-0 flex items-center justify-center p-4 md:p-8 overflow-y-auto pointer-events-none">
-      <div id="modal-content" class="modal-content relative w-full max-w-3xl bg-zinc-900/95 border border-white/10 rounded-xl shadow-2xl p-6 md:p-10 max-h-[90vh] overflow-y-auto pointer-events-auto cursor-default">
-        <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 p-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Close">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
-  </div>
-
-  <footer class="border-t border-white/10 py-8 px-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-white/60 text-sm">© 2025 Composer. All rights reserved.</span>
-      <nav class="flex gap-6">
-        <a href="index.html" class="text-white/60 hover:text-white text-sm transition-colors">Home</a>
-        <a href="portfolio.html" class="text-white/60 hover:text-white text-sm transition-colors">Portfolio</a>
-        <a href="about.html" class="text-white/60 hover:text-white text-sm transition-colors">About</a>
-        <a href="contact.html" class="text-white/60 hover:text-white text-sm transition-colors">Contact</a>
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <span>Jake Lockley · Composer for games and film</span>
+      <nav aria-label="Footer navigation">
+        <a href="portfolio.html">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav class="footer-social" aria-labelledby="footer-social-label">
+        <span id="footer-social-label">Follow Jake</span>
+        <a href="https://soundcloud.com/jake_lockley">SoundCloud <span aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/@NovaScoreAudio">YouTube <span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@jake_lockley">TikTok <span aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/jake_lockleyj/">Instagram <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>
 
-  <script src="js/portfolio-data.js?v=4"></script>
-  <script src="js/portfolio.js?v=2"></script>
-  <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var data = window.PORTFOLIO_DATA;
-      if (!data) {
-        console.error('PORTFOLIO_DATA did not load. Use a local server: npx live-server --port=8080 --open=/index.html');
-        var banner = document.createElement('div');
-        banner.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#b91c1c;color:white;padding:12px;text-align:center;z-index:9999;font-size:14px;';
-        banner.innerHTML = 'Content from portfolio-data.js did not load. <strong>Run a local server</strong> (e.g. <code>npx live-server --port=8080 --open=/index.html</code> from the project folder) then open the URL it gives you. Do not open index.html by double-clicking.';
-        document.body.insertBefore(banner, document.body.firstChild);
-        return;
-      }
-      var site = data.site || {};
-      var featured = data.featuredProjects || [];
-      var heroName = document.getElementById('hero-name');
-      if (heroName) heroName.textContent = site.composerName || 'Composer';
-      var latestProject = featured[0];
-      if (latestProject && window.openProject) {
-        document.getElementById('hero-project-title').textContent = latestProject.title;
-        document.getElementById('hero-project-button').addEventListener('click', function () {
-          window.openProject(latestProject);
-        });
-      }
-      var showreelId = site.showreelYoutubeId;
-      if (showreelId) {
-        var el = document.querySelector('#showreel-embed iframe');
-        if (el) el.src = 'https://www.youtube-nocookie.com/embed/' + showreelId + '?rel=0';
-      }
-      var tracks = site.soundcloudTracks || [];
-      var container = document.getElementById('soundcloud-tracks');
-      if (container) {
-        tracks.forEach(function (t) {
-          var url = (t.url || '').trim();
-          if (!url) return;
-          var embed = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=ffffff&auto_play=false&hide_related=true';
-          var div = document.createElement('div');
-          div.className = 'rounded-lg overflow-hidden bg-white/5';
-          div.innerHTML = (t.title ? '<p class="text-white/80 text-sm mb-2 px-2">' + t.title + '</p>' : '') + '<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="' + embed + '"></iframe>';
-          container.appendChild(div);
-        });
-      }
-      var testimonials = site.testimonials || [];
-      var testimContainer = document.getElementById('testimonials-list');
-      if (testimContainer) {
-        testimonials.forEach(function (t) {
-          var block = document.createElement('blockquote');
-          block.className = 'fade-in-up visible';
-          var safeQuote = (t.quote || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-          var safeAuthor = (t.author || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          block.innerHTML = '<p class="text-xl md:text-2xl text-white/90 leading-relaxed mb-6">"' + safeQuote + '"</p><footer class="text-white/60">— ' + safeAuthor + (t.project ? ' <span class="text-white/40">(' + (t.project || '').replace(/</g, '&lt;') + ')</span>' : '') + '</footer>';
-          testimContainer.appendChild(block);
-        });
-      }
-      var aboutPreviewEl = document.getElementById('about-preview-text');
-      if (aboutPreviewEl && site.aboutPreview) aboutPreviewEl.textContent = site.aboutPreview;
-      var grid = document.getElementById('featured-projects-grid');
-      function getYoutubeId(v) {
-        if (!v) return '';
-        v = String(v).trim();
-        var m = v.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
-        return m ? m[1] : v;
-      }
-      if (grid) {
-        featured.forEach(function (p, i) {
-          var card = document.createElement('article');
-          card.className = 'project-card fade-in-up visible rounded-xl overflow-hidden bg-white/5 border border-white/10 cursor-pointer group';
-          var title = (p.title || 'Project').replace(/</g, '&lt;');
-          var desc = (p.description || '').replace(/</g, '&lt;');
-          var year = p.year || '';
-          var media = p.media;
-          var youtubeId = media && media.type === 'youtube' && media.id ? getYoutubeId(media.id) : '';
-          var topHtml;
-          if (youtubeId) {
-            topHtml = '<div class="aspect-video bg-black overflow-hidden relative"><iframe class="absolute inset-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/' + youtubeId + '?rel=0" title="' + title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
-          } else {
-            var thumb = p.thumbnail || '';
-            topHtml = '<div class="aspect-video bg-white/5 overflow-hidden relative">' +
-              (thumb ? '<img src="' + thumb + '" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\'">' : '') +
-              '<div class="absolute inset-0 flex items-center justify-center bg-zinc-900/80 text-white/60 text-4xl" aria-hidden="true"' + (thumb ? ' style="display:none"' : '') + '>♪</div></div>';
-          }
-          card.innerHTML = topHtml + '<div class="p-6"><span class="text-white/50 text-sm">' + year + '</span><h3 class="font-display text-xl font-medium text-white mt-1"><button type="button" class="text-left" aria-haspopup="dialog">' + title + '</button></h3><p class="text-white/60 text-sm mt-2">' + desc + '</p></div>';
-          card.addEventListener('click', function () { if (window.openProject) window.openProject(p); });
-          grid.appendChild(card);
-        });
-      }
-    })();
-  </script>
+  <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
+    <div class="dialog-heading">
+      <h2 id="media-title"></h2>
+      <button id="media-close" class="media-close" type="button">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="embed-frame" id="media-frame"></div>
+    <a class="text-link" id="media-source"></a>
+    <details id="media-preview" hidden>
+      <summary>Cycle of Ash · 30-second preview</summary>
+      <audio controls preload="none" src="assets/audio/when-the-road-darkens/cycle-of-ash-preview.wav"></audio>
+    </details>
+  </dialog>
 </body>
 </html>

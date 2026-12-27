@@ -1,148 +1,193 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio — game scores, film, sound design, and music." />
-  <title>Portfolio | Composer for Games and Film</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Cormorant Garamond', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected game and film scores by Jake Lockley, including When The Road Darkens, REM, and Sink Again.">
+  <meta name="theme-color" content="#12100e">
+  <title>Selected Work | Jake Lockley</title>
+  <link rel="stylesheet" href="css/homepage.css?v=2">
+  <script src="js/homepage.js?v=2" defer></script>
 </head>
-<body class="bg-black text-white antialiased">
-  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6">
-    <nav class="max-w-7xl mx-auto flex items-center justify-between">
-      <a href="index.html" class="font-display text-2xl font-medium tracking-tight text-white hover:text-gray-300 transition-colors">Composer</a>
-      <button id="nav-toggle" type="button" class="md:hidden p-2 text-white" aria-label="Toggle menu" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <ul id="nav-menu" class="hidden md:flex flex-col md:flex-row gap-6 md:gap-8 list-none m-0 p-0 md:items-center absolute md:relative top-full left-0 right-0 md:top-auto md:left-auto md:right-auto py-4 md:py-0 px-6 md:px-0 bg-black/95 md:bg-transparent border-t md:border-0 border-white/10">
-        <li><a href="index.html" class="text-white/80 hover:text-white link-underline">Home</a></li>
-        <li><a href="portfolio.html" class="text-white/90 hover:text-white link-underline">Portfolio</a></li>
-        <li><a href="about.html" class="text-white/80 hover:text-white link-underline">About</a></li>
-        <li><a href="contact.html" class="text-white/80 hover:text-white link-underline">Contact</a></li>
-      </ul>
-    </nav>
+<body class="subpage">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-wrap masthead">
+      <a class="wordmark" href="index.html">Jake Lockley</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#listen">Listen</a>
+        <a href="index.html#about">About</a>
+        <a class="nav-contact" href="index.html#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="pt-24 md:pt-32 pb-24 px-6">
-    <div class="max-w-7xl mx-auto">
-      <header class="mb-20">
-        <h1 class="font-display text-4xl md:text-6xl font-light text-white mb-4 fade-in-up">Portfolio</h1>
-        <p class="text-white/70 text-lg max-w-2xl fade-in-up stagger-1">Game scores, film, sound design, and music.</p>
-      </header>
+  <main class="site-wrap page-content" id="main">
+    <h1 class="page-heading">Selected work</h1>
+    <p class="page-lede">Game soundtracks, short film scores, and original music.</p>
 
-      <!-- Category 1: Game Projects -->
-      <section class="mb-24">
-        <h2 class="font-display text-3xl md:text-4xl font-light text-white mb-2 fade-in-up">Game Projects</h2>
-        <p class="text-white/60 mb-10 fade-in-up">Original scores and music for video games.</p>
-        <div id="category-game" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
-      </section>
+    <div class="work-list featured-media">
+      <article class="work-row" id="when-the-road-darkens">
+        <a class="work-image" href="https://soundcloud.com/jake_lockley/sets/when-the-road-darkens-video" data-media="soundcloud" data-title="When The Road Darkens" aria-label="Listen to When The Road Darkens">
+          <img src="assets/images/hero-poster.jpg" alt="" width="960" height="540">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <div>
+          <p class="work-credit">Game · Original soundtrack</p>
+          <h2>When The Road Darkens</h2>
+          <p>Music for four acts, plus menu and lobby cues.</p>
+        </div>
+      </article>
 
-      <!-- Category 2: Film & Visual Media -->
-      <section class="mb-24">
-        <h2 class="font-display text-3xl md:text-4xl font-light text-white mb-2 fade-in-up">Film & Visual Media</h2>
-        <p class="text-white/60 mb-10 fade-in-up">Short films and visual media scored.</p>
-        <div id="category-film" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
-      </section>
+      <article class="work-row" id="rem">
+        <a class="work-image" href="https://www.youtube.com/watch?v=FIupIfhslEM" data-media="youtube" data-title="REM" aria-label="Watch REM, formerly Daydreamer">
+          <img src="assets/images/work/FIupIfhslEM.jpg" alt="" width="480" height="270" loading="lazy">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <div>
+          <p class="work-credit">Short film · Original score</p>
+          <h2>REM</h2>
+          <p>An orchestral and electronic score for the film formerly titled <em>Daydreamer</em>.</p>
+        </div>
+      </article>
 
-      <!-- Category 3: Game Audio & Sound Design -->
-      <section class="mb-24">
-        <h2 class="font-display text-3xl md:text-4xl font-light text-white mb-2 fade-in-up">Game Audio & Sound Design</h2>
-        <p class="text-white/60 mb-10 fade-in-up">Sound design, foley, and interactive audio.</p>
-        <div id="category-sound" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
-      </section>
+      <article class="work-row" id="sink-again">
+        <a class="work-image" href="https://www.youtube.com/watch?v=XO-luNjuzoI" data-media="youtube" data-title="Sink Again" aria-label="Watch the Sink Again trailer">
+          <img src="assets/images/work/XO-luNjuzoI.jpg" alt="" width="480" height="270" loading="lazy">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <div>
+          <p class="work-credit">Game · Trailer music</p>
+          <h2>Sink Again</h2>
+          <p>Music for a pirate game trailer, with gritty bass guitar textures.</p>
+        </div>
+      </article>
 
-      <!-- Category 4: Music -->
-      <section class="mb-24">
-        <h2 class="font-display text-3xl md:text-4xl font-light text-white mb-2 fade-in-up">Music</h2>
-        <p class="text-white/60 mb-10 fade-in-up">Released music, singles, and albums.</p>
-        <div id="category-music" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
-      </section>
+      <article class="work-row" id="documentary-trailer">
+        <a class="work-image" href="https://www.youtube.com/watch?v=7t0BQfwRgjs" data-media="youtube" data-title="Volcano" aria-label="Watch the Volcano scoring showcase">
+          <img src="assets/images/work/7t0BQfwRgjs.jpg" alt="" width="480" height="270" loading="lazy">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <div>
+          <p class="work-credit">Volcano · Scoring showcase</p>
+          <h2>Documentary Trailer Sequence</h2>
+          <p>Original score for The Cue Tube’s short film <em>Volcano</em>.</p>
+        </div>
+      </article>
+
+      <article class="work-row" id="clear-time">
+        <a class="work-image" href="https://www.youtube.com/watch?v=ega8_bnV1y8" data-media="youtube" data-title="Clear Time" aria-label="Watch Clear Time">
+          <img src="assets/images/work/ega8_bnV1y8.jpg" alt="" width="480" height="270" loading="lazy">
+          <span aria-hidden="true">▶</span>
+        </a>
+        <div>
+          <p class="work-credit">Original music</p>
+          <h2>Clear Time</h2>
+          <a class="text-link" href="https://soundcloud.com/jake_lockley/clear-time" data-media="soundcloud" data-title="Clear Time">Listen to Clear Time <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
     </div>
+
+    <section class="section-space" aria-labelledby="more-work-title">
+      <header class="section-intro">
+        <h2 id="more-work-title">More scores and music</h2>
+      </header>
+      <div class="video-grid">
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=mBnoalvzVZc" data-media="youtube" data-title="Our Planet" aria-label="Watch Our Planet">
+            <img src="assets/images/work/mBnoalvzVZc.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>Our Planet</h3>
+          <p>Music for picture</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=5TNOWH20bls" data-media="youtube" data-title="Master of Arturi" aria-label="Watch Master of Arturi">
+            <img src="assets/images/work/5TNOWH20bls.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>Master of Arturi</h3>
+          <p>Original lo-fi track</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=mBzn6UHqNUU" data-media="youtube" data-title="A Starry Night" aria-label="Watch A Starry Night">
+            <img src="assets/images/work/mBzn6UHqNUU.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>A Starry Night</h3>
+          <p>Original lo-fi track</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=cj7N7fBQ0Hg" data-media="youtube" data-title="In Bloom" aria-label="Watch In Bloom">
+            <img src="assets/images/work/cj7N7fBQ0Hg.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>In Bloom</h3>
+          <p>Original music</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=A5OIxi5qiqg" data-media="youtube" data-title="The Temple" aria-label="Watch The Temple">
+            <img src="assets/images/work/A5OIxi5qiqg.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>The Temple</h3>
+          <p>Original music inspired by <em>Cult of the Lamb</em></p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=kupCDSaTOwI" data-media="youtube" data-title="If Ori and the Blind Forest Had Guitar Music" aria-label="Watch the Ori and the Blind Forest guitar scoring study">
+            <img src="assets/images/work/kupCDSaTOwI.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>If Ori and the Blind Forest Had Guitar Music</h3>
+          <p>Guitar scoring study</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=XxMphQaNnP8" data-media="youtube" data-title="Joker Trailer Re-Write" aria-label="Watch the Joker trailer re-write">
+            <img src="assets/images/work/XxMphQaNnP8.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>Joker Trailer Re-Write</h3>
+          <p>Trailer scoring study</p>
+        </article>
+        <article class="video-card">
+          <a class="video-cover" href="https://www.youtube.com/watch?v=5P_pwA3D_vc" data-media="youtube" data-title="Getting Out" aria-label="Watch Getting Out">
+            <img src="assets/images/work/5P_pwA3D_vc.jpg" alt="" width="480" height="270" loading="lazy">
+            <span aria-hidden="true">▶</span>
+          </a>
+          <h3>Getting Out</h3>
+          <p>Original single · Official music video</p>
+        </article>
+      </div>
+    </section>
+
+    <p><a class="text-link" href="index.html#listen">Explore more music <span aria-hidden="true">→</span></a></p>
   </main>
 
-  <!-- Project modal -->
-  <div id="project-modal" class="fixed inset-0 z-[100] hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-backdrop" class="modal-backdrop absolute inset-0 cursor-pointer"></div>
-    <div class="absolute inset-0 flex items-center justify-center p-4 md:p-8 overflow-y-auto pointer-events-none">
-      <div id="modal-content" class="modal-content relative w-full max-w-3xl bg-zinc-900/95 border border-white/10 rounded-xl shadow-2xl p-6 md:p-10 max-h-[90vh] overflow-y-auto pointer-events-auto cursor-default">
-        <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 p-2 text-white/70 hover:text-white transition-colors rounded-lg hover:bg-white/10" aria-label="Close">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
-  </div>
-
-  <footer class="border-t border-white/10 py-8 px-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-white/60 text-sm">© 2025 Composer.</span>
-      <nav class="flex gap-6">
-        <a href="index.html" class="text-white/60 hover:text-white text-sm transition-colors">Home</a>
-        <a href="portfolio.html" class="text-white/60 hover:text-white text-sm transition-colors">Portfolio</a>
-        <a href="about.html" class="text-white/60 hover:text-white text-sm transition-colors">About</a>
-        <a href="contact.html" class="text-white/60 hover:text-white text-sm transition-colors">Contact</a>
+  <footer class="site-footer">
+    <div class="site-wrap footer-inner">
+      <span>Jake Lockley · Composer for games and film</span>
+      <nav class="footer-social" aria-labelledby="footer-social-label">
+        <span id="footer-social-label">Follow Jake</span>
+        <a href="https://soundcloud.com/jake_lockley">SoundCloud <span aria-hidden="true">↗</span></a>
+        <a href="https://www.youtube.com/@NovaScoreAudio">YouTube <span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@jake_lockley">TikTok <span aria-hidden="true">↗</span></a>
+        <a href="https://www.instagram.com/jake_lockleyj/">Instagram <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </footer>
 
-  <script src="js/portfolio-data.js?v=4"></script>
-  <script src="js/portfolio.js?v=2"></script>
-  <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var data = window.PORTFOLIO_DATA;
-      if (!data) {
-        console.error('PORTFOLIO_DATA did not load. Use a local server (e.g. npx live-server --port=8080) from the project folder.');
-        document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;top:0;left:0;right:0;background:#b91c1c;color:white;padding:12px;text-align:center;z-index:9999;font-size:14px;">Portfolio data did not load. Hard refresh (Cmd+Shift+R) and ensure you opened this page via http://localhost:8080 (not file://).</div>');
-        return;
-      }
-      var categories = [
-        { id: 'category-game', key: 'gameProjects' },
-        { id: 'category-film', key: 'filmVisualMedia' },
-        { id: 'category-sound', key: 'gameAudioSoundDesign' },
-        { id: 'category-music', key: 'music' },
-      ];
-      function renderCard(p) {
-        var thumb = p.thumbnail || '';
-        var title = (p.title || 'Project').replace(/</g, '&lt;');
-        var desc = (p.description || '').replace(/</g, '&lt;');
-        var year = p.year || '';
-        return '<article class="project-card fade-in-up visible rounded-xl overflow-hidden bg-white/5 border border-white/10 cursor-pointer group">' +
-          '<div class="aspect-[4/3] bg-white/5 overflow-hidden relative">' +
-          (thumb ? '<img src="' + thumb + '" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\'">' : '') +
-          '<div class="absolute inset-0 flex items-center justify-center bg-zinc-900/80 text-white/60 text-4xl" aria-hidden="true"' + (thumb ? ' style="display:none"' : '') + '>♪</div>' +
-          '</div>' +
-          '<div class="p-6"><span class="text-white/50 text-sm">' + year + '</span>' +
-          '<h3 class="font-display text-xl font-medium text-white mt-1"><button type="button" class="text-left" aria-haspopup="dialog">' + title + '</button></h3>' +
-          '<p class="text-white/60 text-sm mt-2 line-clamp-2">' + desc + '</p></div></article>';
-      }
-      categories.forEach(function (cat) {
-        var container = document.getElementById(cat.id);
-        var list = data[cat.key] || [];
-        if (!container) return;
-        list.forEach(function (p) {
-          var card = document.createElement('div');
-          card.innerHTML = renderCard(p);
-          var el = card.firstElementChild;
-          if (!el) return;
-          el.addEventListener('click', function () { if (window.openProject) window.openProject(p); });
-          container.appendChild(el);
-        });
-      });
-    })();
-  </script>
+  <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-title">
+    <div class="dialog-heading">
+      <h2 id="media-title"></h2>
+      <button id="media-close" class="media-close" type="button">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="embed-frame" id="media-frame"></div>
+    <a class="text-link" id="media-source"></a>
+    <details id="media-preview" hidden>
+      <summary>Cycle of Ash · 30-second preview</summary>
+      <audio controls preload="none" src="assets/audio/when-the-road-darkens/cycle-of-ash-preview.wav"></audio>
+    </details>
+  </dialog>
 </body>
 </html>
