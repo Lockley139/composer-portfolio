@@ -73,6 +73,10 @@
       !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   }
 
+  function isFeaturedSoundtrack(url) {
+    return url.pathname === '/jake_lockley/sets/when-the-road-darkens-video';
+  }
+
   function createPlayer(type, url, title) {
     if (url.protocol !== 'https:') return null;
 
@@ -108,6 +112,7 @@
   const cueMessage = document.getElementById('listen-message');
   const cueFrame = document.getElementById('listen-frame');
   const cueSource = document.getElementById('listen-source');
+  const cuePreview = document.getElementById('listen-preview');
   let activeCue;
   let resetCue = () => {};
 
@@ -127,6 +132,7 @@
       cueMessage.hidden = false;
       cueSource.href = initialSource;
       cueSource.hidden = initialSourceHidden;
+      if (cuePreview) cuePreview.hidden = true;
     };
 
     document.querySelectorAll('a[data-cue]').forEach(link => {
@@ -137,7 +143,8 @@
           return;
         }
         const title = link.dataset.title;
-        const frame = createPlayer('soundcloud', new URL(link.href), title + ' on SoundCloud');
+        const url = new URL(link.href);
+        const frame = createPlayer('soundcloud', url, title + ' on SoundCloud');
         if (!frame) return;
 
         event.preventDefault();
@@ -151,6 +158,7 @@
         cueFrame.replaceChildren(frame);
         cueSource.href = link.href;
         cueSource.hidden = false;
+        if (cuePreview) cuePreview.hidden = !isFeaturedSoundtrack(url);
 
         if (event.detail && cuePlayer.getBoundingClientRect().top >= window.innerHeight) {
           cuePlayer.scrollIntoView({ block: 'start' });
@@ -185,7 +193,7 @@
         dialogSource.href = url.href;
         dialogSource.textContent = 'Open on ' + service;
         if (dialogPreview) {
-          dialogPreview.hidden = type !== 'soundcloud' || !url.pathname.endsWith('/sets/when-the-road-darkens-video');
+          dialogPreview.hidden = type !== 'soundcloud' || !isFeaturedSoundtrack(url);
         }
         dialogFrame.replaceChildren(frame);
         dialog.showModal();
