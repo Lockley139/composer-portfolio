@@ -213,4 +213,44 @@
       opener = null;
     });
   }
+
+  const testimonialControls = document.querySelector('[data-testimonial-controls]');
+  const testimonialSlides = [...document.querySelectorAll('#testimonial-quotes .testimonial-slide')];
+  const testimonialPrev = testimonialControls?.querySelector('[data-testimonial-prev]');
+  const testimonialNext = testimonialControls?.querySelector('[data-testimonial-next]');
+  const testimonialCount = testimonialControls?.querySelector('[data-testimonial-count]');
+
+  if (testimonialSlides.length > 1 && testimonialPrev && testimonialNext && testimonialCount) {
+    let activeTestimonial = 0;
+
+    function showTestimonial(index) {
+      activeTestimonial = (index + testimonialSlides.length) % testimonialSlides.length;
+      testimonialSlides.forEach((slide, position) => {
+        slide.hidden = position !== activeTestimonial;
+      });
+      testimonialCount.textContent = `Testimonial ${activeTestimonial + 1} of ${testimonialSlides.length}`;
+    }
+
+    testimonialPrev.addEventListener('click', () => showTestimonial(activeTestimonial - 1));
+    testimonialNext.addEventListener('click', () => showTestimonial(activeTestimonial + 1));
+    showTestimonial(0);
+    testimonialControls.hidden = false;
+  }
+
+  document.querySelectorAll('[data-inquiry-draft]').forEach(link => {
+    const form = link.closest('form');
+    const draftUrl = new URL(link.href);
+    link.addEventListener('click', () => {
+      const fields = new FormData(form);
+      const label = fields.get('project')?.trim();
+      const subject = label ? 'Scoring inquiry: ' + label : 'Scoring inquiry';
+      const body = [
+        fields.get('message')?.trim(),
+        fields.get('name')?.trim(),
+        fields.get('email')?.trim(),
+      ].filter(Boolean).join('\n\n');
+      link.href = draftUrl.protocol + draftUrl.pathname +
+        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  });
 })();
